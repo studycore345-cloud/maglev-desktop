@@ -1,0 +1,79 @@
+[package]
+name = "maglev-desktop"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+authors = ["Maglev Desktop contributors"]
+description = "Maglev for Windows: videos, web files, torrents, RSS and a private browser in one Rust app."
+license = "GPL-3.0-or-later"
+repository = "https://github.com/studycore345-cloud/maglev-desktop"
+build = "build.rs"
+
+[[bin]]
+name = "maglev-desktop"
+path = "src/main.rs"
+
+[dependencies]
+# Rendering goes through wgpu (Direct3D 12 on Windows). The OpenGL backend is not used:
+# the Intel OpenGL drivers on older integrated GPUs crash with an access violation when the
+# window is moved or minimized repeatedly, while D3D12 is stable there.
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts"] }
+egui = "0.38"
+
+# Embedded browser (WebView2 on Windows). We reach the underlying controller
+# through Wry's Windows extension to wire request blocking and media sniffing.
+wry = "0.58"
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_System_Com",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Shell",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_System_Ole",
+  "Win32_System_Threading",
+] }
+winit = "0.30"
+
+# Async engine
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "fs", "process", "io-util", "signal"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+futures = "0.3"
+bytes = "1"
+parking_lot = "0.12"
+
+# Network
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "http2", "stream", "json", "gzip", "brotli", "deflate", "socks", "cookies"] }
+librqbit = { version = "=9.1.0", default-features = false, features = ["rust-tls"] }
+adblock = { version = "=0.13.6", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling", "css-validation"] }
+url = "2"
+percent-encoding = "2"
+regex = "1"
+feed-rs = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+# App plumbing
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+directories = "6"
+rfd = "0.15"
+open = "5"
+tracing = "0.1"
+thiserror = "2"
+anyhow = "1"
+html-escape = "0.2"
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = "line-tables-only"

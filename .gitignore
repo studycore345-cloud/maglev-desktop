@@ -1,0 +1,10 @@
+# Build output
+/target/
+/dist/
+
+# Third-party runtime helpers (too large for git; fetch with scripts\fetch-resources.ps1)
+/resources/bin/
+
+# Local scratch
+*.pdb
+*.log
