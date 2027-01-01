@@ -14,6 +14,20 @@ Two jobs are deliberately delegated to bundled external tools rather than writte
 
 ---
 
+## Screenshots
+
+![Maglev Desktop home screen with an active download](docs/screenshots/home.png)
+
+| Built-in browser | Torrent search |
+| :---: | :---: |
+| [![Built-in browser showing a Wikipedia article with ad blocking enabled](docs/screenshots/browser.png)](docs/screenshots/browser.png) | [![Torrent search results across multiple public sources](docs/screenshots/torrents.png)](docs/screenshots/torrents.png) |
+| **Download queue** | **Settings** |
+| [![Download queue with an active download](docs/screenshots/downloads.png)](docs/screenshots/downloads.png) | [![Settings for theme, accent, font style, download folder and connections](docs/screenshots/settings.png)](docs/screenshots/settings.png) |
+| **Feeds** | **Subtitles** |
+| [![RSS and Atom feeds page](docs/screenshots/feeds.png)](docs/screenshots/feeds.png) | [![Subtitle search page](docs/screenshots/subtitles.png)](docs/screenshots/subtitles.png) |
+
+---
+
 ## What it does
 
 - **Videos with a quality picker** — paste a YouTube, Instagram, X, TikTok, Dailymotion, Vimeo, SoundCloud or other supported link. Maglev lists the available qualities and audio-only options first, then downloads the one you pick. Separate video and audio streams are merged automatically.
