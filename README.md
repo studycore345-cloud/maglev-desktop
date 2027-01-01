@@ -1,16 +1,21 @@
-# Maglev Desktop
+<p align="center">
+  <img src="docs/logo.png" alt="Maglev Desktop app icon" width="128" height="128">
+</p>
 
-**Maglev for Windows** — one clean window for videos, web files, magnets, torrents, RSS feeds and a private built-in browser.
+<h1 align="center">Maglev Desktop</h1>
 
-[![Download installer for Windows](https://img.shields.io/badge/Download_installer-Maglev--Desktop--Setup--0.1.0.exe-ff7a45?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/studycore345-cloud/maglev-desktop/releases/latest/download/Maglev-Desktop-Setup-0.1.0.exe)
-[![Portable ZIP](https://img.shields.io/badge/Portable_ZIP-download-3d444d?style=for-the-badge)](https://github.com/studycore345-cloud/maglev-desktop/releases/latest/download/Maglev-Desktop-0.1.0-windows-x64.zip)
-[![All releases](https://img.shields.io/badge/All_releases-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/studycore345-cloud/maglev-desktop/releases)
+<p align="center"><strong>Maglev for Windows</strong> — one clean window for videos, web files, magnets, torrents, RSS feeds and a private built-in browser.</p>
+
+<p align="center">
+  <a href="https://github.com/studycore345-cloud/maglev-desktop/releases/latest/download/Maglev-Desktop-Setup-0.1.0.exe"><img src="https://img.shields.io/badge/Download_installer-Maglev--Desktop--Setup--0.1.0.exe-ff7a45?style=for-the-badge&amp;logo=windows11&amp;logoColor=white" alt="Download installer for Windows"></a>
+  <a href="https://github.com/studycore345-cloud/maglev-desktop/releases/latest/download/Maglev-Desktop-0.1.0-windows-x64.zip"><img src="https://img.shields.io/badge/Portable_ZIP-download-3d444d?style=for-the-badge" alt="Portable ZIP"></a>
+  <a href="https://github.com/studycore345-cloud/maglev-desktop/releases"><img src="https://img.shields.io/badge/All_releases-GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="All releases"></a>
+  <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-lime" alt="License: GPL-3.0-or-later">
+</p>
 
 Maglev Desktop is a native Windows desktop app written in Rust (egui/eframe drawn with wgpu on Direct3D 12, Tokio engine, librqbit torrent core, WebView2 browser), inspired by the Android app [Maglev](https://github.com/Kaos599/Maglev) by Kaos599.
 
 Two jobs are deliberately delegated to bundled external tools rather than written in Rust: site video extraction uses `yt-dlp.exe`, and merging separate video/audio streams uses `ffmpeg.exe` (both in `resources\bin`). See [External components and licenses](#external-components-and-licenses).
-
-![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-lime)
 
 ---
 
